@@ -1,0 +1,21 @@
+services:
+  jsdls:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: jsdls-bigdata-platform:1.0.0
+    container_name: jsdls-bigdata-platform
+    ports:
+      - "8000:8000"
+    environment:
+      JSDLS_HOST: 0.0.0.0
+      JSDLS_PORT: "8000"
+      # 生产环境务必修改为随机长字符串
+      JSDLS_SECRET: change-me-in-production
+      JSDLS_TOKEN_MINUTES: "720"
+    volumes:
+      - jsdls_data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  jsdls_data:
